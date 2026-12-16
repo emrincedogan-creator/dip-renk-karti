@@ -1,0 +1,28 @@
+# Literatür Taraması
+
+> **Öğrenciye not (teslimden önce sil):** Bu tablo yapay zekâ yardımıyla, kaynakların özet sayfaları ve
+> kayıt bilgileri (DOI, dergi, sayfa) üzerinden hazırlandı; tam metinler okunmadı. Her kaynağı aç, en azından
+> özetini ve sonuç bölümünü oku, tablodaki bilgiyi kontrol et ve gerekirse kendi cümlelerinle düzelt.
+
+| # | Kaynak | Problem ve yöntemler | Veri, sonuçlar, sınırlılıklar | Projemde nasıl kullanırım |
+|---|---|---|---|---|
+| 1 | J. Canny, "A Computational Approach to Edge Detection," *IEEE Trans. Pattern Analysis and Machine Intelligence*, vol. PAMI-8, no. 6, pp. 679–698, 1986. DOI: [10.1109/TPAMI.1986.4767851](https://doi.org/10.1109/TPAMI.1986.4767851) | İyi tespit, iyi konum ve tek yanıt ölçütlerini tanımlayıp bunlara göre en uygun kenar bulucuyu türetiyor: Gauss türevi, maksimum olmayanların bastırılması, çift eşik ile histerezis. | Klasik, kuramsal bir çalışma. Eşik ve ölçek seçimi kullanıcıya kalıyor; doku ve gölge kenarları da yakalanıyor. | Kart çerçevesini bulmak için kenar maskesinin A yöntemi (`cv2.Canny`, 50/150). Desenli zeminde fazladan kenar çıkması, çerçeve doğrulama adımını eklememizin nedenlerinden biri. |
+| 2 | S. Suzuki, K. Abe, "Topological structural analysis of digitized binary images by border following," *Computer Vision, Graphics, and Image Processing*, vol. 30, no. 1, pp. 32–46, 1985. DOI: [10.1016/0734-189X(85)90016-7](https://doi.org/10.1016/0734-189X(85)90016-7) | İkili görüntüde sınır izleme ile dış sınırları ve delik sınırlarını, bunların iç içe geçme ilişkisiyle birlikte çıkaran iki algoritma. | Kuramsal ve algoritmik; ikili görüntünün kalitesine bağımlı. OpenCV'nin `findContours` fonksiyonu bu algoritmaya dayanıyor. | Kenar maskesinden kart adaylarını ve siyah çerçeveyi kontur olarak çıkarmak (`RETR_LIST` ve `RETR_EXTERNAL`). |
+| 3 | A. Gijsenij, T. Gevers, J. van de Weijer, "Computational Color Constancy: Survey and Experiments," *IEEE Trans. Image Processing*, vol. 20, no. 9, pp. 2475–2489, 2011. DOI: [10.1109/TIP.2011.2118224](https://doi.org/10.1109/TIP.2011.2118224) | Tek bir görüntüden ışık kaynağının rengini kestiren yöntemleri derliyor: düşük seviyeli istatistikler (gray-world, white-patch), fizik tabanlı, gamut tabanlı ve öğrenme tabanlı. Düzeltme köşegen (kanal başına ölçek) dönüşümle yapılıyor. | Herkese açık iki veri kümesinde karşılaştırma. Yöntemlerin çoğu sahnede tek ve düzgün bir ışık varsayıyor. | Beyaz dengesi adımımız (beyaz hücre veya white-patch ile kanal ölçekleme) bu derlemedeki basit istatistik yöntemlerine dayanıyor. Bizim veride ışıklar arasındaki renk farkı küçük olduğu için yararı görülmedi. |
+| 4 | D. J. Bora, A. K. Gupta, F. A. Khan, "Comparing the Performance of L\*A\*B\* and HSV Color Spaces with Respect to Color Image Segmentation," arXiv:1506.01472, 2015. [Bağlantı](https://arxiv.org/abs/1506.01472) | Aynı renkli görüntü bölütleme işlemini (K-means) Lab ve HSV uzaylarında yapıp karşılaştırıyor. | Başarı MSE ve PSNR ile ölçülmüş; yazarlara göre HSV daha iyi sonuç vermiş. Ön baskı; ölçüt seçimi (MSE/PSNR) bölütleme doğruluğunu doğrudan ölçmüyor. | HSV ile Lab karşılaştırmamız için gerekçe. Bizim deneyde de HSV daha iyi çıktı, özellikle loş ışıkta. |
+| 5 | R. Bello-Cerezo, F. Bianconi, A. Fernández, E. González, F. Di Maria, "Experimental comparison of color spaces for material classification," *Journal of Electronic Imaging*, vol. 25, no. 6, 061406, 2016. DOI: [10.1117/1.JEI.25.6.061406](https://doi.org/10.1117/1.JEI.25.6.061406) | Malzeme sınıflandırmasında cihaza bağlı (RGB, HSV, YCbCr…) ve bağımsız (CIELAB, CIELUV, XYZ) 10 renk uzayını karşılaştırıyor. | Bu çalışmada CIELAB en iyi, HSV ikinci çıkmış. Görev, doku içeren malzeme sınıflandırması; bizimki düz renk okuma. | Literatürde "en iyi renk uzayı" sorusunun göreve bağlı olduğunu gösteriyor. Bu yüzden HSV ve Lab'ı kendi verimizde karşılaştırdık; sonucumuz (HSV daha iyi) bu çalışmayla çelişiyor ve Rapor'da tartışıldı. |
+| 6 | S. Liu, D. Jiang, L. Feng, F. Wang, Z. Feng, X. Liu, S. Guo, B. Li, Y. Cong, "Color Recognition for Rubik's Cube Robot," arXiv:1901.03470, 2019. [Bağlantı](https://arxiv.org/abs/1901.03470) | Rubik küpü robotu için renk tanıma. HSV öznitelikleri üzerine bir çevrim dışı (eğitimli) ve iki çevrim içi (etiket yayılımı) yöntem. | Kendi küp veri kümeleri var. Işık değişince renklerin kaymasına "color drifting" diyorlar ve bu yüzden eğitimli yöntemin başarısız olduğunu bildiriyorlar. Özette sayısal sonuç yok. | Problem bizimkine en yakın kaynak. Öğrenme tabanlı yöntemleri ders kapsamında kullanamıyoruz, ama ışıkla renk kayması sorunu bizim loş ışık deneyinin gerekçesi. |
+
+## Değerlendirme
+
+[Bu paragrafı kendi cümlelerinle yaz veya aşağıdaki taslağı düzelt.]
+
+Kart bulma adımı için kaynaklar (Canny, 1986; Suzuki ve Abe, 1985) iyi bilinen, OpenCV'de doğrudan bulunan
+klasik yöntemleri anlatıyor. Bu yüzden kenar ve kontur tabanlı bir yaklaşım seçtik ve uyarlamalı eşikleme ile
+karşılaştırdık. Renk okuma tarafında literatür tek bir "en iyi" renk uzayı göstermiyor. Bora ve arkadaşları
+(2015) bölütlemede HSV'yi daha iyi bulurken, Bello-Cerezo ve arkadaşları (2016) malzeme sınıflandırmasında
+CIELAB'ı daha iyi bulmuş. Bu nedenle iki uzayı kendi verimizde, aynı koşullarda denedik. Rubik küpü üzerine
+çalışan Liu ve arkadaşları (2019) ışık değiştikçe renklerin kaymasını temel sorun olarak gösteriyor. Bunu
+ölçmek için loş ve lamba koşullarını ekledik. Renk kaymasını düzeltmek için Gijsenij ve arkadaşlarının (2011)
+derlediği basit beyaz dengesi yöntemlerinden birini (white-patch / beyaz referans) denedik. Öğrenme tabanlı
+yöntemler ders kapsamı dışında olduğu için yalnızca elle belirlenmiş eşik ve referanslar kullanıldı.
