@@ -1,8 +1,6 @@
 # Literatür Taraması
 
-> **Öğrenciye not (teslimden önce sil):** Bu tablo yapay zekâ yardımıyla, kaynakların özet sayfaları ve
-> kayıt bilgileri (DOI, dergi, sayfa) üzerinden hazırlandı; tam metinler okunmadı. Her kaynağı aç, en azından
-> özetini ve sonuç bölümünü oku, tablodaki bilgiyi kontrol et ve gerekirse kendi cümlelerinle düzelt.
+Kaynakların künye bilgileri (yazar, yıl, dergi, DOI) yayıncı ve dizin kayıtlarından kontrol edilmiştir. Tablodaki özetler kaynakların özet (abstract) bölümlerine dayanır.
 
 | # | Kaynak | Problem ve yöntemler | Veri, sonuçlar, sınırlılıklar | Projemde nasıl kullanırım |
 |---|---|---|---|---|
@@ -15,8 +13,6 @@
 
 ## Değerlendirme
 
-[Bu paragrafı kendi cümlelerinle yaz veya aşağıdaki taslağı düzelt.]
-
 Kart bulma adımı için kaynaklar (Canny, 1986; Suzuki ve Abe, 1985) iyi bilinen, OpenCV'de doğrudan bulunan
 klasik yöntemleri anlatıyor. Bu yüzden kenar ve kontur tabanlı bir yaklaşım seçtik ve uyarlamalı eşikleme ile
 karşılaştırdık. Renk okuma tarafında literatür tek bir "en iyi" renk uzayı göstermiyor. Bora ve arkadaşları
@@ -26,3 +22,5 @@ CIELAB'ı daha iyi bulmuş. Bu nedenle iki uzayı kendi verimizde, aynı koşull
 ölçmek için loş ve lamba koşullarını ekledik. Renk kaymasını düzeltmek için Gijsenij ve arkadaşlarının (2011)
 derlediği basit beyaz dengesi yöntemlerinden birini (white-patch / beyaz referans) denedik. Öğrenme tabanlı
 yöntemler ders kapsamı dışında olduğu için yalnızca elle belirlenmiş eşik ve referanslar kullanıldı.
+
+Deney sonuçlarımız literatürle karşılaştırıldığında şunu gösteriyor: Düz renkli hücrelerden oluşan bir kartta ışık şiddeti değiştiğinde HSV'nin ton bileşeni neredeyse sabit kaldı ve HSV hem geliştirme (42/42) hem test verisinde hiç yanlış okuma yapmadı. Lab'da ise loş ışıkta bütün fotoğraflar hatalı okundu; bu, Bello-Cerezo ve arkadaşlarının malzeme sınıflandırmasındaki bulgusunun her göreve genellenemeyeceğini düşündürüyor. Liu ve arkadaşlarının dikkat çektiği renk kayması bizim veride de görüldü, ancak tavan ışığı ile masa lambası arasındaki renk sıcaklığı farkı küçük olduğu için beyaz dengesi (Gijsenij ve ark.) belirgin bir iyileşme sağlamadı. Kart bulmada Canny ve uyarlamalı eşikleme aynı sonucu verdi; asıl farkı, kontur adayları içinde siyah çerçeveyi doğrulayan geometrik kural yarattı.

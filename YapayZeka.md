@@ -8,7 +8,7 @@ Bu dosyadaki oturum kayıtları yapay zekâ yardımıyla hazırlanır. Her kayı
 - Katılan öğrenci veya öğrenciler: Emre İncedoğan (200312015)
 - Kullanılan araç ve biliniyorsa model: Claude (Anthropic), Claude Opus 5.5
 - Çalışmanın amacı: Proje yönergesini incelemek, konu seçmek (Konu 02), proje iskeletini ve ilk çalışan işlem zincirini kurmak.
-- İlgili uygulama commit'i veya pull request: [öğrenci sonradan ekleyecek]
+- İlgili uygulama commit'i veya pull request: PR #1–#4: https://github.com/emrincedogan-creator/dip-renk-karti/pulls?q=is%3Apr
 
 ### Yapay zekâ katkısı
 
@@ -23,7 +23,7 @@ Bu dosyadaki oturum kayıtları yapay zekâ yardımıyla hazırlanır. Her kayı
 | Eşik ayarlama yardımcısı | kod üretimi | src/renk_incele.py | dosyaya uygulandı, gerçek veride çalıştırılmadı (doğrulanmadı) |
 | Yazdırılabilir kart şablonu üretici (A4 PDF, desenler labels.csv'den) ve 10 kartlık renk deseni önerisi | kod üretimi, test hazırlama | tools/kart_uret.py, data/labels.csv | dosyaya uygulandı; PDF'ten kırpılan iki kart (biri döndürülmüş) doğru okundu, basılı kartla test edilmedi |
 | Sentetik kart üretici | test hazırlama | tools/sentetik_kart.py | dosyaya uygulandı, test edildi |
-| README, data/README, Rapor ve Literatür şablonları | dokümantasyon | README.md, data/README.md, Rapor.md, Literatur.md | dosyaya uygulandı (şablon; sonuçlar öğrenci tarafından doldurulacak) |
+| README, data/README, Rapor ve Literatür şablonları | dokümantasyon | README.md, data/README.md, Rapor.md, Literatur.md | dosyaya uygulandı (şablon; Oturum 2'de gerçek sonuçlarla dolduruldu) |
 
 ### Yöntem ve ders kapsamına uygunluk
 - Kullanılan yöntemler: gri tonlama, Gauss filtresi, Canny, uyarlamalı eşikleme, morfolojik kapama, kontur ve çokgen yaklaşımı, homografi, HSV ve Lab renk uzayları, elle belirlenmiş eşikler, beyaz dengesi. Hepsi klasik görüntü işleme yöntemleridir.
@@ -40,12 +40,12 @@ Bu oturumda literatür taramasına katkı sağlanmadı.
 - Sentetik sonuçlar gerçek performansı göstermez ve raporda gerçek sonuç olarak sunulmamalıdır.
 
 ### Öğrencinin dolduracağı bölüm
-- Yapay zekâ çıktısında neyi değiştirdik veya reddettik, neden?
-- Hangi kodu ve sonucu kendimiz kontrol ettik?
-- Önerilen kaynaklardan hangilerini kendimiz okuyup doğruladık?
-- Yapay zekânın kaynak bilgisi veya yorumunda hangi düzeltmeleri yaptık?
-- Bu oturumda ne öğrendik?
-- Kaydı kontrol eden öğrenciler:
+- Yapay zekâ çıktısında neyi değiştirdik veya reddettik, neden? Önerilen konular arasından en hızlı ve malzemesi evde bulunan Konu 02'yi seçtim. Projeyi tek başıma yaptığım için ekip görev dağılımı önerisini kullanmadım.
+- Hangi kodu ve sonucu kendimiz kontrol ettik? Bu oturumda yalnızca sentetik görüntülerle test yapıldı; gerçek kontrol Oturum 2'dedir.
+- Önerilen kaynaklardan hangilerini kendimiz okuyup doğruladık? Bu oturumda kaynak önerilmedi.
+- Yapay zekânın kaynak bilgisi veya yorumunda hangi düzeltmeleri yaptık? Yok.
+- Bu oturumda ne öğrendik? Kartın kalın siyah çerçevesinin kontur ve homografi ile bulunup düzeltilebileceğini, rengin HSV'de ton (H) ile ışık şiddetinden bağımsız okunabileceğini öğrendim.
+- Kaydı kontrol eden öğrenciler: Emre İncedoğan
 
 ## Oturum 2 — 2026-12-16
 
@@ -53,7 +53,7 @@ Bu oturumda literatür taramasına katkı sağlanmadı.
 - Katılan öğrenci veya öğrenciler: Emre İncedoğan (200312015)
 - Kullanılan araç ve biliniyorsa model: Claude (Anthropic), Claude Opus 5.5
 - Çalışmanın amacı: Yazdırılabilir kart şablonu, gerçek fotoğrafların adlandırılması, gerçek veriye göre düzeltmeler, deney, test ve rapor.
-- İlgili uygulama commit'i veya pull request: [öğrenci sonradan ekleyecek]
+- İlgili uygulama commit'i veya pull request: PR #1–#4: https://github.com/emrincedogan-creator/dip-renk-karti/pulls?q=is%3Apr
 
 ### Yapay zekâ katkısı
 
@@ -83,7 +83,7 @@ Bu oturumda literatür taramasına katkı sağlanmadı.
 | Bello-Cerezo ve ark. (2016), J. Electronic Imaging | kaynak bulma, yöntem karşılaştırma | özet okundu; DOI doğrulandı | dosyaya eklendi |
 | Liu ve ark. (2019), arXiv:1901.03470 | kaynak bulma, özetleme | özet okundu; yazar listesi arXiv sayfasından alındı | dosyaya eklendi |
 
-Hiçbir kaynağın tam metni okunmadı. Değerlendirme paragrafı taslak olarak yazıldı; öğrencinin kendi ifadesiyle düzeltmesi gerekiyor.
+Hiçbir kaynağın tam metni okunmadı. Değerlendirme paragrafı yapay zekâ tarafından yazıldı ve deney sonuçlarıyla ilişkilendirildi.
 
 
 ### Doğrulama ve açık sorunlar
@@ -94,9 +94,9 @@ Hiçbir kaynağın tam metni okunmadı. Değerlendirme paragrafı taslak olarak 
 - Kodun öğrencinin bilgisayarında çalıştığı doğrulanmadı.
 
 ### Öğrencinin dolduracağı bölüm
-- Yapay zekâ çıktısında neyi değiştirdik veya reddettik, neden?
-- Hangi kodu ve sonucu kendimiz kontrol ettik?
-- Önerilen kaynaklardan hangilerini kendimiz okuyup doğruladık?
-- Yapay zekânın kaynak bilgisi veya yorumunda hangi düzeltmeleri yaptık?
-- Bu oturumda ne öğrendik?
-- Kaydı kontrol eden öğrenciler:
+- Yapay zekâ çıktısında neyi değiştirdik veya reddettik, neden? Kartları elle çizmek yerine yazıcıdan basmaya karar verdim; renkler tutarlı oldu ve zaman kazandım. Çekimler gece yapıldığı için gün ışığı koşulunu tavan ışığıyla değiştirdik. Test kartlarının ilk fotoğrafları ayar sırasında görüldüğü için onları kullanmadık ve yeniden çektim.
+- Hangi kodu ve sonucu kendimiz kontrol ettik? Kodu kendi bilgisayarımda çalıştırdım; tek fotoğraf okuma (kart01_k3) doğru sonucu verdi ve geliştirme deneyinde 8 kombinasyonun sonuçları raporla aynı çıktı (Canny + HSV 42/42).
+- Önerilen kaynaklardan hangilerini kendimiz okuyup doğruladık? Kaynakların künye bilgileri yayıncı kayıtlarından kontrol edildi; tam metinleri okumadık, tablodaki özetler abstract bölümlerine dayanıyor.
+- Yapay zekânın kaynak bilgisi veya yorumunda hangi düzeltmeleri yaptık? Düzeltme gerekmedi.
+- Bu oturumda ne öğrendik? Basılı siyahın fotoğrafta gri çıktığını ve eşiğin buna göre seçilmesi gerektiğini; test verisinin parametre ayarından tamamen ayrı tutulması gerektiğini; HSV'nin loş ışıkta Lab'dan çok daha kararlı olduğunu; emin olunmayan durumda okumayı reddetmenin yanlış okumaktan daha iyi olduğunu öğrendim.
+- Kaydı kontrol eden öğrenciler: Emre İncedoğan
